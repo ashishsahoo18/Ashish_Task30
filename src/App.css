@@ -1,0 +1,379 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #171923;
+  color: white;
+}
+
+.chess-app {
+  min-height: 100vh;
+  padding: 25px 15px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  color: #e9b96e;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: #aaa;
+}
+
+.game-container {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  background: #252a38;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.game-info {
+  margin-bottom: 20px;
+}
+
+.game-info h2 {
+  color: #e9b96e;
+  margin-bottom: 10px;
+}
+
+.game-info p {
+  margin: 6px;
+}
+
+.chess-board {
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin: auto;
+  border: 5px solid #6b4226;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.light {
+  background: #f0d9b5;
+}
+
+.dark {
+  background: #b58863;
+}
+
+.square span {
+  font-size: clamp(25px, 6vw, 55px);
+  line-height: 1;
+}
+
+.square.selected {
+  background: #a9c95b;
+}
+
+.square:hover {
+  filter: brightness(1.12);
+}
+
+.rank,
+.file {
+  position: absolute;
+  font-size: 11px;
+  color: #5a4634;
+  font-weight: bold;
+}
+
+.rank {
+  top: 3px;
+  left: 4px;
+}
+
+.file {
+  bottom: 3px;
+  right: 4px;
+}
+
+.reset-btn {
+  margin-top: 25px;
+  padding: 12px 30px;
+  background: #e9b96e;
+  color: #171923;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: #d9a451;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #888;
+  font-size: 12px;
+}
+
+@media (max-width: 500px) {
+  .game-container {
+    padding: 12px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+}
+.chess-piece {
+  font-family: "DejaVu Sans", serif;
+  font-size: clamp(25px, 6vw, 55px);
+  line-height: 1;
+}
+
+.black-piece {
+  color: #171717;
+  text-shadow: 0 1px 2px #fff;
+}
+
+.white-piece {
+  color: #fff;
+  text-shadow: 0 1px 3px #333;
+}
+
+.game-message {
+  color: #e9b96e;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.legal-move {
+  position: relative;
+}
+
+.move-dot {
+  width: 22%;
+  height: 22%;
+  background: rgba(35, 90, 35, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.capture-marker {
+  position: absolute;
+  inset: 3px;
+  border: 4px solid rgba(190, 35, 35, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.square.selected {
+  background: #a9c95b;
+}
+
+.chess-piece {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.square small {
+  z-index: 2;
+}
+
+/* Timer Section */
+.timer-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+.timer {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #171b29;
+  border: 2px solid #41485a;
+  border-radius: 10px;
+  color: white;
+}
+
+.timer strong {
+  font-size: 25px;
+  color: #f3c477;
+}
+
+.active-timer {
+  border: 2px solid #e9b96e;
+  background: #30394c;
+}
+
+/* Move History */
+.move-history {
+  width: 100%;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 20px;
+  background: #171b29;
+  border-radius: 12px;
+  color: white;
+  box-sizing: border-box;
+}
+
+.move-history h2 {
+  color: #e9b96e;
+  margin-bottom: 15px;
+}
+
+.empty-history {
+  color: #aaa;
+}
+
+.history-list {
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 45px 1fr 1fr;
+  padding: 10px;
+  border-bottom: 1px solid #41485a;
+  font-size: 16px;
+}
+
+.history-row span:first-child {
+  color: #e9b96e;
+  font-weight: bold;
+}
+
+.reset-btn {
+  margin: 20px auto;
+  padding: 12px 30px;
+  background: #e9b96e;
+  color: #171b29;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: #ffd58f;
+}
+
+@media (max-width: 600px) {
+  .timer {
+    padding: 12px 8px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timer strong {
+    font-size: 22px;
+  }
+
+  .history-row {
+    font-size: 14px;
+  }
+}
+
+
+/* Captured Pieces */
+.captured-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #171b29;
+  border-radius: 12px;
+  color: white;
+}
+
+.captured-container h2 {
+  color: #e9b96e;
+  margin-bottom: 15px;
+}
+
+.captured-player {
+  margin: 15px 0;
+  padding: 12px;
+  background: #30394c;
+  border-radius: 8px;
+}
+
+.captured-player h3 {
+  margin-bottom: 10px;
+  color: #e9b96e;
+}
+
+.captured-list {
+  min-height: 35px;
+  font-size: 27px;
+  letter-spacing: 5px;
+}
+
+/* Game Buttons */
+.game-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px auto;
+}
+
+.undo-btn,
+.reset-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.undo-btn {
+  background: #4d8ac7;
+  color: white;
+}
+
+.undo-btn:hover:not(:disabled) {
+  background: #3473b0;
+}
+
+.undo-btn:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.reset-btn {
+  background: #e9b96e;
+  color: #171b29;
+}
